@@ -39,24 +39,28 @@ export default function Header() {
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-1">
             <Button
+              variant={isHome ? 'default' : 'ghost'}
               onClick={() => navigate({ page: 'home' })}
               className={isHome ? 'bg-primary text-white' : 'text-foreground hover:text-primary hover:bg-warm-gray'}
             >
               Inicio
             </Button>
             <Button
+              variant={isCatalogCat(undefined) ? 'default' : 'ghost'}
               onClick={() => navigate({ page: 'catalog' })}
               className={isCatalogCat(undefined) ? 'bg-primary text-white' : 'text-foreground hover:text-primary hover:bg-warm-gray'}
             >
               Productos
             </Button>
             <Button
+              variant={isCatalogCat('camas') ? 'default' : 'ghost'}
               onClick={() => navigate({ page: 'catalog', filters: { category: 'camas' } })}
               className={isCatalogCat('camas') ? 'bg-primary text-white' : 'text-foreground hover:text-primary hover:bg-warm-gray'}
             >
               Camas
             </Button>
             <Button
+              variant={isCatalogCat('colchones') ? 'default' : 'ghost'}
               onClick={() => navigate({ page: 'catalog', filters: { category: 'colchones' } })}
               className={isCatalogCat('colchones') ? 'bg-primary text-white' : 'text-foreground hover:text-primary hover:bg-warm-gray'}
             >
