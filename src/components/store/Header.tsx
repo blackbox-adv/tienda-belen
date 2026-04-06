@@ -12,7 +12,7 @@ export default function Header() {
   const { route, navigate, admin } = useStore()
   const [open, setOpen] = useState(false)
 
-  const isActive = (page: string) => route.page === page
+  const isCatalogCat = (cat?: string) => route.page === 'catalog' && (route.page === 'catalog' && !route.filters?.category && !cat) || (route.filters?.category === cat)
 
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-border/50 shadow-sm">
@@ -45,23 +45,20 @@ export default function Header() {
               Inicio
             </Button>
             <Button
-              variant={isActive('catalog') ? 'default' : 'ghost'}
               onClick={() => navigate({ page: 'catalog' })}
-              className={isActive('catalog') ? 'bg-primary text-white' : 'text-foreground hover:text-primary hover:bg-warm-gray'}
+              className={isCatalogCat(undefined) ? 'bg-primary text-white' : 'text-foreground hover:text-primary hover:bg-warm-gray'}
             >
               Productos
             </Button>
             <Button
-              variant="ghost"
               onClick={() => navigate({ page: 'catalog', filters: { category: 'camas' } })}
-              className="text-foreground hover:text-primary hover:bg-warm-gray"
+              className={isCatalogCat('camas') ? 'bg-primary text-white' : 'text-foreground hover:text-primary hover:bg-warm-gray'}
             >
               Camas
             </Button>
             <Button
-              variant="ghost"
               onClick={() => navigate({ page: 'catalog', filters: { category: 'colchones' } })}
-              className="text-foreground hover:text-primary hover:bg-warm-gray"
+              className={isCatalogCat('colchones') ? 'bg-primary text-white' : 'text-foreground hover:text-primary hover:bg-warm-gray'}
             >
               Colchones
             </Button>
@@ -114,25 +111,32 @@ export default function Header() {
                   </div>
                   <nav className="flex-1 p-4">
                     {[
-                      { label: 'Inicio', page: 'home' as const },
-                      { label: 'Todos los Productos', page: 'catalog' as const },
+                      { label: 'Inicio', page: 'home' as const, filter: undefined as string | undefined },
+                      { label: 'Todos los Productos', page: 'catalog' as const, filter: undefined as string | undefined },
                       { label: 'Camas', page: 'catalog' as const, filter: 'camas' },
                       { label: 'Colchones Apraiso', page: 'catalog' as const, filter: 'colchones' },
-                    ].map((item) => (
-                      <button
-                        key={item.label}
-                        onClick={() => {
-                          navigate(item.filter
-                            ? { page: item.page, filters: { category: item.filter } }
-                            : { page: item.page }
-                          )
-                          setOpen(false)
-                        }}
-                        className="w-full text-left px-4 py-3 rounded-lg text-foreground hover:bg-warm-gray transition-colors font-medium"
-                      >
-                        {item.label}
-                      </button>
-                    ))}
+                    ].map((item) => {
+                      const itemActive = item.page === 'home' ? isActive('home') : isCatalogCat(item.filter)
+                      return (
+                        <button
+                          key={item.label}
+                          onClick={() => {
+                            navigate(item.filter
+                              ? { page: item.page, filters: { category: item.filter } }
+                              : { page: item.page }
+                            )
+                            setOpen(false)
+                          }}
+                          className={`w-full text-left px-4 py-3 rounded-lg font-medium transition-colors ${
+                            itemActive
+                              ? 'bg-primary text-white'
+                              : 'text-foreground hover:bg-warm-gray'
+                          }`}
+                        >
+                          {item.label}
+                        </button>
+                      )
+                    })}
                     <div className="border-t border-border my-4" />
                     <button
                       onClick={() => {
