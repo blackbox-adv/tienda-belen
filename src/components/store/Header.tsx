@@ -12,7 +12,8 @@ export default function Header() {
   const { route, navigate, admin } = useStore()
   const [open, setOpen] = useState(false)
 
-  const isCatalogCat = (cat?: string) => route.page === 'catalog' && (route.page === 'catalog' && !route.filters?.category && !cat) || (route.filters?.category === cat)
+  const isHome = route.page === 'home'
+  const isCatalogCat = (cat?: string) => route.page === 'catalog' && (route.filters?.category === cat)
 
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-border/50 shadow-sm">
@@ -38,9 +39,8 @@ export default function Header() {
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-1">
             <Button
-              variant={isActive('home') ? 'default' : 'ghost'}
               onClick={() => navigate({ page: 'home' })}
-              className={isActive('home') ? 'bg-primary text-white' : 'text-foreground hover:text-primary hover:bg-warm-gray'}
+              className={isHome ? 'bg-primary text-white' : 'text-foreground hover:text-primary hover:bg-warm-gray'}
             >
               Inicio
             </Button>
@@ -116,7 +116,7 @@ export default function Header() {
                       { label: 'Camas', page: 'catalog' as const, filter: 'camas' },
                       { label: 'Colchones Apraiso', page: 'catalog' as const, filter: 'colchones' },
                     ].map((item) => {
-                      const itemActive = item.page === 'home' ? isActive('home') : isCatalogCat(item.filter)
+                      const itemActive = item.page === 'home' ? isHome : isCatalogCat(item.filter)
                       return (
                         <button
                           key={item.label}
