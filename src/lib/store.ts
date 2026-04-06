@@ -9,6 +9,7 @@ export type PageRoute =
   | { page: 'admin-products' }
   | { page: 'admin-product-form'; productId?: string }
   | { page: 'admin-categories' }
+  | { page: 'admin-settings' }
 
 interface AdminState {
   isAuthenticated: boolean

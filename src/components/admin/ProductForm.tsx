@@ -189,7 +189,7 @@ export default function ProductForm() {
                       <SelectTrigger><SelectValue placeholder="Seleccionar colchón" /></SelectTrigger>
                       <SelectContent>
                         {mattresses.map(m => (
-                          <SelectItem key={m.id} value={m.id}>{m.name} - ${m.price.toLocaleString('es-MX')}</SelectItem>
+                          <SelectItem key={m.id} value={m.id}>{m.name} - S/ {m.price.toLocaleString('es-PE')}</SelectItem>
                         ))}
                       </SelectContent>
                     </Select>

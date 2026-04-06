@@ -181,7 +181,7 @@ export default function ProductDetail() {
                   <p className="text-xs text-gold font-semibold uppercase tracking-wider">Incluye</p>
                   <p className="font-semibold text-sm text-foreground truncate">{mattress.name}</p>
                   <p className="text-xs text-muted-foreground">
-                    Valor del colchón: ${mattress.price.toLocaleString('es-MX')}
+                    Valor del colchón: S/ {mattress.price.toLocaleString('es-PE')}
                   </p>
                 </div>
                 <ChevronRight className={`h-5 w-5 text-muted-foreground transition-transform ${showMattress ? 'rotate-90' : ''}`} />
@@ -218,17 +218,17 @@ export default function ProductDetail() {
           <div className="space-y-1">
             <div className="flex items-baseline gap-3">
               <span className="text-3xl sm:text-4xl font-bold text-primary">
-                ${product.price.toLocaleString('es-MX')}
+                S/ {product.price.toLocaleString('es-PE')}
               </span>
               {hasDiscount && (
                 <span className="text-lg text-muted-foreground line-through">
-                  ${product.originalPrice!.toLocaleString('es-MX')}
+                  S/ {product.originalPrice!.toLocaleString('es-PE')}
                 </span>
               )}
             </div>
             {hasDiscount && (
               <p className="text-sm text-red-500 font-semibold">
-                Ahorras ${(product.originalPrice! - product.price).toLocaleString('es-MX')}
+                Ahorras S/ {(product.originalPrice! - product.price).toLocaleString('es-PE')}
               </p>
             )}
             <p className="text-xs text-muted-foreground">Precio incluye IVA</p>
@@ -288,7 +288,7 @@ export default function ProductDetail() {
           {/* CTA Buttons */}
           <div className="space-y-3 pt-2">
             <a
-              href={`https://wa.me/?text=${encodeURIComponent(`Hola, estoy interesado/a en ${product.name} ($${product.price.toLocaleString('es-MX')}) de Distribuidora Belén`)}`}
+              href={`https://wa.me/?text=${encodeURIComponent(`Hola, estoy interesado/a en ${product.name} (S/ ${product.price.toLocaleString('es-PE')}) de Distribuidora Belén`)}`}
               target="_blank"
               rel="noopener noreferrer"
             >

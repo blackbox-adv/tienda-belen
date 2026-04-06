@@ -26,3 +26,30 @@ Stage Summary:
 - WhatsApp integration for purchases
 - Admin credentials: admin@belen.com / admin123
 - All files saved to /home/z/my-project/
+
+---
+Task ID: 2
+Agent: Main Agent
+Task: Dashboard improvements - settings, WhatsApp float, Soles currency, discounts
+
+Work Log:
+- Changed all currency formatting from $ to S/ (Soles) across ProductCard, ProductDetail, ProductList, ProductForm, DashboardHome
+- Changed locale from es-MX to es-PE for number formatting
+- Added SiteSettings model to Prisma schema (key-value store)
+- Created /api/settings endpoint (GET + PUT) for site configuration
+- Updated seed with default settings (WhatsApp number, phone, email, address, business hours, currency)
+- Created SettingsPage admin component with sections for WhatsApp, Contact Info, and Currency
+- Added 'admin-settings' page route to Zustand store and AppRouter
+- Added "Configuración" menu item to AdminLayout sidebar
+- Created WhatsAppFloat component - animated floating button with tooltip
+- Added WhatsAppFloat to AppRouter (shows on store pages, hidden on admin)
+- Made Footer dynamic - loads phone, email, address, hours from settings API
+- All changes compile successfully (next build passes)
+
+Stage Summary:
+- Currency now displays as S/ (Soles peruanos) throughout the app
+- Admin dashboard has new "Configuración" page for editing WhatsApp number, phone, email, address, hours, currency
+- Floating WhatsApp button appears on all store pages with animation and tooltip
+- Footer dynamically shows contact info from database settings
+- Database seeded with realistic Peruvian contact info
+- /api/settings endpoint available for CRUD on site settings

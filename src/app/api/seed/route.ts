@@ -8,6 +8,7 @@ export async function GET() {
     await db.product.deleteMany()
     await db.category.deleteMany()
     await db.adminUser.deleteMany()
+    await db.siteSettings.deleteMany()
 
     // Create admin
     await db.adminUser.create({
@@ -240,9 +241,23 @@ export async function GET() {
       },
     })
 
+    // Create site settings
+    const defaultSettings = [
+      { key: 'whatsapp_number', value: '51999999999' },
+      { key: 'phone', value: '+51 (01) 234-5678' },
+      { key: 'email', value: 'ventas@distribuidorabelen.com' },
+      { key: 'address', value: 'Av. Principal #123, Lima, Perú' },
+      { key: 'business_hours', value: 'Lun-Sáb: 9:00 - 19:00' },
+      { key: 'whatsapp_message', value: 'Hola, estoy interesado/a en {product} de Distribuidora Belén' },
+      { key: 'currency_symbol', value: 'S/' },
+      { key: 'currency_code', value: 'PEN' },
+      { key: 'show_whatsapp_float', value: 'true' },
+    ]
+    await db.siteSettings.createMany({ data: defaultSettings })
+
     return NextResponse.json({ 
       success: true, 
-      message: 'Base de datos poblada con 14 productos, 2 categorías y usuario admin',
+      message: 'Base de datos poblada con 14 productos, 2 categorías, usuario admin y configuración del sitio',
       admin: { email: 'admin@belen.com', password: 'admin123' }
     })
   } catch (error: unknown) {

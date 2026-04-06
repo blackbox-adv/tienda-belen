@@ -1,11 +1,25 @@
 'use client'
 
+import { useState, useEffect } from 'react'
 import { useStore } from '@/lib/store'
 import { MapPin, Phone, Mail, Clock } from 'lucide-react'
 import { Separator } from '@/components/ui/separator'
 
 export default function Footer() {
   const { navigate } = useStore()
+  const [settings, setSettings] = useState<Record<string, string>>({})
+
+  useEffect(() => {
+    fetch('/api/settings')
+      .then(res => res.json())
+      .then(data => setSettings(data))
+      .catch(() => {})
+  }, [])
+
+  const phone = settings.phone || '+51 (01) 234-5678'
+  const email = settings.email || 'ventas@distribuidorabelen.com'
+  const address = settings.address || 'Av. Principal #123, Lima, Perú'
+  const hours = settings.business_hours || 'Lun-Sáb: 9:00 - 19:00'
 
   return (
     <footer className="bg-primary text-white mt-auto">
@@ -55,19 +69,19 @@ export default function Footer() {
             <ul className="space-y-3">
               <li className="flex items-center gap-2 text-sm text-white/70">
                 <Phone className="h-4 w-4 text-gold flex-shrink-0" />
-                <span>+52 (555) 123-4567</span>
+                <span>{phone}</span>
               </li>
               <li className="flex items-center gap-2 text-sm text-white/70">
                 <Mail className="h-4 w-4 text-gold flex-shrink-0" />
-                <span>ventas@distribuidorablen.com</span>
+                <span>{email}</span>
               </li>
               <li className="flex items-start gap-2 text-sm text-white/70">
                 <MapPin className="h-4 w-4 text-gold flex-shrink-0 mt-0.5" />
-                <span>Av. Principal #123, Col. Centro</span>
+                <span>{address}</span>
               </li>
               <li className="flex items-center gap-2 text-sm text-white/70">
                 <Clock className="h-4 w-4 text-gold flex-shrink-0" />
-                <span>Lun-Sáb: 9:00 - 19:00</span>
+                <span>{hours}</span>
               </li>
             </ul>
           </div>

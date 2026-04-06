@@ -141,9 +141,9 @@ export default function ProductList() {
                         <Badge variant="secondary" className="text-xs">{product.category?.name}</Badge>
                       </TableCell>
                       <TableCell>
-                        <p className="font-semibold text-sm">${product.price.toLocaleString('es-MX')}</p>
+                        <p className="font-semibold text-sm">S/ {product.price.toLocaleString('es-PE')}</p>
                         {product.originalPrice && (
-                          <p className="text-xs text-muted-foreground line-through">${product.originalPrice.toLocaleString('es-MX')}</p>
+                          <p className="text-xs text-muted-foreground line-through">S/ {product.originalPrice.toLocaleString('es-PE')}</p>
                         )}
                       </TableCell>
                       <TableCell className="hidden md:table-cell">

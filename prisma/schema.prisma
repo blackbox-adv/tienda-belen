@@ -54,3 +54,11 @@ model AdminUser {
   name      String
   createdAt DateTime @default(now())
 }
+
+model SiteSettings {
+  id            String   @id @default(cuid())
+  key           String   @unique
+  value         String
+  updatedAt     DateTime @updatedAt
+  createdAt     DateTime @default(now())
+}

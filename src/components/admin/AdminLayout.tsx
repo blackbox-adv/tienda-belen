@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
 import {
-  LayoutDashboard, Package, Tags, LogOut, Home, ArrowLeft, Plus, BarChart3, TrendingUp
+  LayoutDashboard, Package, Tags, LogOut, Home, ArrowLeft, Plus, BarChart3, TrendingUp, Settings
 } from 'lucide-react'
 
 interface AdminLayoutProps {
@@ -21,6 +21,7 @@ export default function AdminLayout({ children, activePage = 'dashboard' }: Admi
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, page: 'admin' as const },
     { id: 'products', label: 'Productos', icon: Package, page: 'admin-products' as const },
     { id: 'categories', label: 'Categorías', icon: Tags, page: 'admin-categories' as const },
+    { id: 'settings', label: 'Configuración', icon: Settings, page: 'admin-settings' as const },
   ]
 
   return (

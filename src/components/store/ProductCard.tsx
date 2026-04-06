@@ -98,11 +98,11 @@ export default function ProductCard({ product, index = 0 }: ProductCardProps) {
           {/* Price */}
           <div className="flex items-baseline gap-2">
             <span className="text-lg font-bold text-primary">
-              ${product.price.toLocaleString('es-MX')}
+              S/ {product.price.toLocaleString('es-PE')}
             </span>
             {hasDiscount && (
               <span className="text-sm text-muted-foreground line-through">
-                ${product.originalPrice!.toLocaleString('es-MX')}
+                S/ {product.originalPrice!.toLocaleString('es-PE')}
               </span>
             )}
           </div>

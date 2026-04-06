@@ -104,7 +104,7 @@ export default function AdminDashboard() {
                     <p className="text-xs text-muted-foreground">{product.category?.name}</p>
                   </div>
                   <div className="text-right flex-shrink-0">
-                    <p className="text-sm font-semibold">${product.price.toLocaleString('es-MX')}</p>
+                    <p className="text-sm font-semibold">S/ {product.price.toLocaleString('es-PE')}</p>
                     <div className="flex items-center gap-1 justify-end">
                       {product.isActive ? <Eye className="h-3 w-3 text-green-500" /> : <EyeOff className="h-3 w-3 text-red-400" />}
                       {product.isFeatured && <Star className="h-3 w-3 text-amber-500 fill-amber-500" />}
