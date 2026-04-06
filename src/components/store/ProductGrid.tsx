@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useStore } from '@/lib/store'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
@@ -25,51 +25,54 @@ export default function ProductGrid({ categoryFilter, searchQuery: initialSearch
   const [sortBy, setSortBy] = useState<'name' | 'price-asc' | 'price-desc' | 'newest'>('newest')
   const [showSort, setShowSort] = useState(false)
 
-  const fetchProducts = useCallback(async () => {
-    setLoading(true)
-    try {
+  const initializedRef = useRef(false)
+
+  useEffect(() => {
+    // Sync props to state on mount
+    if (categoryFilter || initialSearch) {
+      // Using requestAnimationFrame to avoid synchronous setState in effect
+      requestAnimationFrame(() => {
+        if (categoryFilter) setActiveCategory(categoryFilter)
+        if (initialSearch) setSearch(initialSearch)
+        initializedRef.current = true
+      })
+    } else {
+      initializedRef.current = true
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!initializedRef.current) return
+    let cancelled = false
+    const doFetch = async () => {
       const params = new URLSearchParams()
       if (activeCategory && activeCategory !== 'todos') params.set('category', activeCategory)
       if (search) params.set('search', search)
 
       const res = await fetch(`/api/products?${params}`)
-      const data = await res.json()
-
-      let sorted = data
-      switch (sortBy) {
-        case 'price-asc': sorted = [...data].sort((a: Product, b: Product) => a.price - b.price); break
-        case 'price-desc': sorted = [...data].sort((a: Product, b: Product) => b.price - a.price); break
-        case 'name': sorted = [...data].sort((a: Product, b: Product) => a.name.localeCompare(b.name)); break
+      if (!cancelled) {
+        const data = await res.json()
+        let sorted = data
+        switch (sortBy) {
+          case 'price-asc': sorted = [...data].sort((a: Product, b: Product) => a.price - b.price); break
+          case 'price-desc': sorted = [...data].sort((a: Product, b: Product) => b.price - a.price); break
+          case 'name': sorted = [...data].sort((a: Product, b: Product) => a.name.localeCompare(b.name)); break
+        }
+        setProducts(sorted)
+        setLoading(false)
       }
-
-      setProducts(sorted)
-    } catch {
-      setProducts([])
     }
-    setLoading(false)
+    doFetch().catch(() => { if (!cancelled) { setProducts([]); setLoading(false) } })
+    return () => { cancelled = true }
   }, [activeCategory, search, sortBy])
 
   useEffect(() => {
-    fetchProducts()
-  }, [fetchProducts])
-
-  useEffect(() => {
-    if (initialSearch) setSearch(initialSearch)
-  }, [initialSearch])
-
-  useEffect(() => {
-    if (categoryFilter) setActiveCategory(categoryFilter)
-  }, [categoryFilter])
-
-  useEffect(() => {
-    const fetchCategories = async () => {
-      try {
-        const res = await fetch('/api/categories')
-        const data = await res.json()
-        setCategories(data)
-      } catch { /* ignore */ }
-    }
-    fetchCategories()
+    let cancelled = false
+    fetch('/api/categories')
+      .then(res => res.json())
+      .then(data => { if (!cancelled) setCategories(data) })
+      .catch(() => {})
+    return () => { cancelled = true }
   }, [])
 
   return (

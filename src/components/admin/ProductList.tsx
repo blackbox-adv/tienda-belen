@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect } from 'react'
 import { useStore } from '@/lib/store'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -23,20 +23,19 @@ export default function ProductList() {
   const [deleteId, setDeleteId] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
 
-  const fetchProducts = useCallback(async () => {
-    setLoading(true)
-    try {
-      const params = new URLSearchParams()
-      if (search) params.set('search', search)
-      // Fetch all products including inactive
+  useEffect(() => {
+    let cancelled = false
+    const doFetch = async () => {
       const res = await fetch('/api/products' + (search ? `?search=${search}` : ''))
-      const data = await res.json()
-      setProducts(data)
-    } catch { setProducts([]) }
-    setLoading(false)
+      if (!cancelled) {
+        const data = await res.json()
+        setProducts(data)
+        setLoading(false)
+      }
+    }
+    doFetch().catch(() => { if (!cancelled) { setProducts([]); setLoading(false) } })
+    return () => { cancelled = true }
   }, [search])
-
-  useEffect(() => { fetchProducts() }, [fetchProducts])
 
   const handleDelete = async () => {
     if (!deleteId) return
@@ -60,7 +59,9 @@ export default function ProductList() {
           images: [],
         }),
       })
-      fetchProducts()
+      const res2 = await fetch('/api/products' + (search ? `?search=${search}` : ''))
+      const data2 = await res2.json()
+      setProducts(data2)
     } catch { /* ignore */ }
   }
 
@@ -77,7 +78,9 @@ export default function ProductList() {
           images: [],
         }),
       })
-      fetchProducts()
+      const res2 = await fetch('/api/products' + (search ? `?search=${search}` : ''))
+      const data2 = await res2.json()
+      setProducts(data2)
     } catch { /* ignore */ }
   }
 

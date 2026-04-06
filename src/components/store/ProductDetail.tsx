@@ -24,12 +24,12 @@ export default function ProductDetail() {
 
   useEffect(() => {
     if (!productId) return
-    setLoading(true)
+    let cancelled = false
     fetch(`/api/products/${productId}`)
       .then(res => res.json())
-      .then(data => { setProduct(data); setSelectedImageIdx(0) })
-      .catch(() => setProduct(null))
-      .finally(() => setLoading(false))
+      .then(data => { if (!cancelled) { setProduct(data); setSelectedImageIdx(0); setLoading(false) } })
+      .catch(() => { if (!cancelled) { setProduct(null); setLoading(false) } })
+    return () => { cancelled = true }
   }, [productId])
 
   if (loading) {
