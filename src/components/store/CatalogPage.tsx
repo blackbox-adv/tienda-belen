@@ -28,6 +28,7 @@ export default function CatalogPage() {
       </div>
 
       <ProductGrid
+        key={filters?.category || 'todos'}
         categoryFilter={filters?.category}
         searchQuery={filters?.search}
       />

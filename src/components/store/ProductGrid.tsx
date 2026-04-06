@@ -25,24 +25,9 @@ export default function ProductGrid({ categoryFilter, searchQuery: initialSearch
   const [sortBy, setSortBy] = useState<'name' | 'price-asc' | 'price-desc' | 'newest'>('newest')
   const [showSort, setShowSort] = useState(false)
 
-  const initializedRef = useRef(false)
+  const initializedRef = useRef(true)
 
   useEffect(() => {
-    // Sync props to state on mount
-    if (categoryFilter || initialSearch) {
-      // Using requestAnimationFrame to avoid synchronous setState in effect
-      requestAnimationFrame(() => {
-        if (categoryFilter) setActiveCategory(categoryFilter)
-        if (initialSearch) setSearch(initialSearch)
-        initializedRef.current = true
-      })
-    } else {
-      initializedRef.current = true
-    }
-  }, [])
-
-  useEffect(() => {
-    if (!initializedRef.current) return
     let cancelled = false
     const doFetch = async () => {
       const params = new URLSearchParams()
