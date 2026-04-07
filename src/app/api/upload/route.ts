@@ -1,6 +1,4 @@
 import { NextResponse } from 'next/server'
-import { writeFile, mkdir } from 'fs/promises'
-import path from 'path'
 import crypto from 'crypto'
 
 export async function POST(request: Request) {
@@ -12,20 +10,45 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'No file provided' }, { status: 400 })
     }
 
-    const bytes = await file.arrayBuffer()
-    const buffer = Buffer.from(bytes)
-
-    const ext = path.extname(file.name) || '.jpg'
-    const filename = `${crypto.randomBytes(16).toString('hex')}${ext}`
-    const uploadDir = path.join(process.cwd(), 'public', 'uploads')
+    const ext = file.name.split('.').pop() || 'jpg'
+    const filename = `${crypto.randomBytes(16).toString('hex')}.${ext}`
     
-    await mkdir(uploadDir, { recursive: true })
-    const filepath = path.join(uploadDir, filename)
-    
-    await writeFile(filepath, buffer)
+    // Configuración para Supabase Storage
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+    const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY
 
-    return NextResponse.json({ url: `/uploads/${filename}`, filename })
+    // Fallback: Si no hay llave de Supabase configurada, lanzar error claro en vez de intentar usar disco local en Vercel
+    if (!supabaseUrl || !serviceKey) {
+      console.error("Falta SUPABASE_SERVICE_ROLE_KEY en el entorno para subir imágenes.")
+      return NextResponse.json({ error: 'Falta configuración de almacenamiento' }, { status: 500 })
+    }
+
+    const arrayBuffer = await file.arrayBuffer()
+    const buffer = Buffer.from(arrayBuffer)
+
+    // Subir archivo al bucket 'products' de Supabase
+    const uploadRes = await fetch(`${supabaseUrl}/storage/v1/object/products/${filename}`, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${serviceKey}`,
+        'apikey': serviceKey,
+        'Content-Type': file.type || 'image/jpeg',
+      },
+      body: buffer
+    })
+
+    if (!uploadRes.ok) {
+      const errText = await uploadRes.text()
+      console.error("Error subiendo a Supabase:", errText)
+      return NextResponse.json({ error: 'Error de Supabase al subir archivo' }, { status: 500 })
+    }
+
+    // Retorna la URL pública directa del archivo subido
+    const publicUrl = `${supabaseUrl}/storage/v1/object/public/products/${filename}`
+
+    return NextResponse.json({ url: publicUrl, filename })
   } catch (error) {
-    return NextResponse.json({ error: 'Error uploading file' }, { status: 500 })
+    console.error("Error en upload:", error)
+    return NextResponse.json({ error: 'Error procesando archivo' }, { status: 500 })
   }
 }
