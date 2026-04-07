@@ -17,7 +17,13 @@ const geistMono = Geist_Mono({
 import { db } from "@/lib/db";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const settings = await db.siteSettings.findMany();
+  let settings: { key: string; value: string }[] = [];
+  try {
+    settings = await db.siteSettings.findMany();
+  } catch (err) {
+    console.error("Error fetching site settings for metadata:", err);
+  }
+  
   const settingsMap: Record<string, string> = {};
   settings.forEach(s => {
     settingsMap[s.key] = s.value;

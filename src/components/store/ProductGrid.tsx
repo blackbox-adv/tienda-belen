@@ -36,6 +36,11 @@ export default function ProductGrid({ categoryFilter, searchQuery: initialSearch
 
       const res = await fetch(`/api/products?${params}`)
       if (!cancelled) {
+        if (!res.ok) {
+          setProducts([])
+          setLoading(false)
+          return
+        }
         const data = await res.json()
         let sorted = data
         switch (sortBy) {
