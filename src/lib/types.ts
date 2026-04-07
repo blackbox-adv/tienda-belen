@@ -8,6 +8,8 @@ export interface Product {
   categoryId: string
   isActive: boolean
   isFeatured: boolean
+  includeTax: boolean
+  freeShipping: boolean
   dimensions: string | null
   material: string | null
   mattressId: string | null

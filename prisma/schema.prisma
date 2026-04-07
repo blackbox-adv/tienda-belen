@@ -29,6 +29,8 @@ model Product {
   images        ProductImage[]
   isActive      Boolean        @default(true)
   isFeatured    Boolean        @default(false)
+  includeTax    Boolean        @default(true)
+  freeShipping  Boolean        @default(true)
   dimensions    String?
   material      String?
   mattressId    String?

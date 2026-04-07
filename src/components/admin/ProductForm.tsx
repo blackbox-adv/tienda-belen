@@ -14,6 +14,7 @@ import {
 import { ArrowLeft, Save, Upload, X, Loader2 } from 'lucide-react'
 import type { Product, Category } from '@/lib/types'
 import AdminLayout from './AdminLayout'
+import { toast } from 'sonner'
 
 export default function ProductForm() {
   const { route, navigate } = useStore()
@@ -35,6 +36,8 @@ export default function ProductForm() {
     mattressId: '',
     isActive: true,
     isFeatured: false,
+    includeTax: true,
+    freeShipping: true,
   })
   const [images, setImages] = useState<{ url: string; alt: string; isPrimary: boolean }[]>([])
   const [uploading, setUploading] = useState(false)
@@ -66,6 +69,8 @@ export default function ProductForm() {
             mattressId: data.mattressId || '',
             isActive: data.isActive,
             isFeatured: data.isFeatured,
+            includeTax: data.includeTax,
+            freeShipping: data.freeShipping,
           })
           setImages(data.images.map(img => ({ url: img.url, alt: img.alt || '', isPrimary: img.isPrimary })))
         } catch { /* ignore */ }
@@ -125,9 +130,15 @@ export default function ProductForm() {
       })
 
       if (res.ok) {
+        toast.success(editId ? 'Producto actualizado' : 'Producto guardado')
         navigate({ page: 'admin-products' })
+      } else {
+        const errData = await res.json()
+        toast.error(errData.error || 'No se pudo guardar el producto. Trate de nuevo.')
       }
-    } catch { /* ignore */ }
+    } catch (error) { 
+      toast.error('Error de conexión con el servidor')
+    }
     setSaving(false)
   }
 
@@ -182,7 +193,7 @@ export default function ProductForm() {
                   </Select>
                 </div>
 
-                {form.categoryId && categories.find(c => c.id === form.categoryId)?.slug === 'camas' && (
+                {form.categoryId && categories.find(c => c.id === form.categoryId)?.slug.toLowerCase().includes('cama') && (
                   <div className="space-y-2">
                     <Label>Colchón Incluido</Label>
                     <Select value={form.mattressId} onValueChange={(v) => setForm(f => ({ ...f, mattressId: v }))}>
@@ -212,6 +223,16 @@ export default function ProductForm() {
               <div className="space-y-2">
                 <Label htmlFor="originalPrice">Precio Anterior (antes de descuento)</Label>
                 <Input id="originalPrice" type="number" step="0.01" value={form.originalPrice} onChange={(e) => setForm(f => ({ ...f, originalPrice: e.target.value }))} />
+              </div>
+              <div className="flex items-center justify-between py-2 border-t mt-2 col-span-1 sm:col-span-2">
+                <div className="space-y-1">
+                  <Label>¿Precio incluye IGV?</Label>
+                  <p className="text-[10px] text-muted-foreground">Si se desactiva, se mostrará "+ IGV" en la tienda</p>
+                </div>
+                <Switch 
+                  checked={form.includeTax} 
+                  onCheckedChange={(v) => setForm(f => ({ ...f, includeTax: v }))} 
+                />
               </div>
             </CardContent>
           </Card>
@@ -291,6 +312,10 @@ export default function ProductForm() {
               <div className="flex items-center justify-between flex-1">
                 <Label>Destacado</Label>
                 <Switch checked={form.isFeatured} onCheckedChange={(v) => setForm(f => ({ ...f, isFeatured: v }))} />
+              </div>
+              <div className="flex items-center justify-between flex-1">
+                <Label>Envío Gratuito</Label>
+                <Switch checked={form.freeShipping} onCheckedChange={(v) => setForm(f => ({ ...f, freeShipping: v }))} />
               </div>
             </CardContent>
           </Card>

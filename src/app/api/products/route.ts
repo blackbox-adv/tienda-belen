@@ -8,14 +8,26 @@ export async function GET(request: Request) {
     const search = searchParams.get('search')
     const featured = searchParams.get('featured')
 
-    const where: Record<string, unknown> = { isActive: true }
+    const all = searchParams.get('all')
+
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const where: any = {}
+
+    // Only filter by active products if 'all=true' is NOT provided
+    if (all !== 'true') {
+      where.isActive = true
+    }
 
     if (category && category !== 'todos') {
       where.category = { slug: category }
     }
 
     if (search) {
-      where.name = { contains: search }
+      where.OR = [
+        { name: { contains: search, mode: 'insensitive' } },
+        { description: { contains: search, mode: 'insensitive' } },
+        { category: { name: { contains: search, mode: 'insensitive' } } }
+      ]
     }
 
     if (featured === 'true') {
@@ -54,6 +66,8 @@ export async function POST(request: Request) {
         categoryId: body.categoryId,
         isActive: body.isActive !== undefined ? body.isActive : true,
         isFeatured: body.isFeatured || false,
+        includeTax: body.includeTax !== undefined ? body.includeTax : true,
+        freeShipping: body.freeShipping !== undefined ? body.freeShipping : true,
         dimensions: body.dimensions || null,
         material: body.material || null,
         mattressId: body.mattressId || null,

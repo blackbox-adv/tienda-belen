@@ -14,19 +14,42 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "Distribuidora Belén | Camas y Colchones de Alta Calidad",
-  description: "Distribuidora Belén - Tu descanso, nuestra pasión. Camas propias y colchones Apraiso de la más alta calidad para un sueño reparador.",
-  keywords: ["camas", "colchones", "Apraiso", "Distribuidora Belén", "muebles", "descanso"],
-  icons: {
-    icon: "/favicon.ico",
-  },
-  openGraph: {
-    title: "Distribuidora Belén",
-    description: "Camas y colchones de alta calidad. Tu descanso, nuestra pasión.",
-    type: "website",
-  },
-};
+import { db } from "@/lib/db";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await db.siteSettings.findMany();
+  const settingsMap: Record<string, string> = {};
+  settings.forEach(s => {
+    settingsMap[s.key] = s.value;
+  });
+
+  const title = settingsMap.seo_title || "Distribuidora Belén | Camas y Colchones de Alta Calidad";
+  const description = settingsMap.seo_description || "Distribuidora Belén - Tu descanso, nuestra pasión. Camas propias y colchones Paraíso de la más alta calidad para un sueño reparador.";
+  const keywords = settingsMap.seo_keywords ? settingsMap.seo_keywords.split(',').map(k => k.trim()) : ["camas", "colchones", "Paraíso", "Distribuidora Belén", "muebles", "descanso"];
+
+  return {
+    title,
+    description,
+    keywords,
+    icons: {
+      icon: "/favicon.ico",
+    },
+    openGraph: {
+      title: title.split('|')[0].trim(),
+      description,
+      type: "website",
+      siteName: "Distribuidora Belén",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
+    alternates: {
+      canonical: "/",
+    },
+  };
+}
 
 export default function RootLayout({
   children,

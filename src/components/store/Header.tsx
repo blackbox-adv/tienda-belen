@@ -27,12 +27,12 @@ export default function Header() {
             <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-primary flex items-center justify-center">
               <span className="text-primary-foreground font-bold text-lg sm:text-xl">B</span>
             </div>
-            <div className="hidden sm:block">
-              <h1 className="text-lg font-bold text-primary leading-tight">Distribuidora</h1>
-              <p className="text-xs text-gold font-semibold tracking-widest uppercase">Belén</p>
+            <div className="hidden sm:block text-left">
+              <div className="text-lg font-bold text-primary leading-tight">Distribuidora</div>
+              <div className="text-xs text-gold font-semibold tracking-widest uppercase">Belén</div>
             </div>
-            <div className="sm:hidden">
-              <h1 className="text-sm font-bold text-primary leading-tight">Dist. Belén</h1>
+            <div className="sm:hidden text-left">
+              <div className="text-sm font-bold text-primary leading-tight">Dist. Belén</div>
             </div>
           </button>
 
@@ -70,32 +70,12 @@ export default function Header() {
 
           {/* Right Side */}
           <div className="flex items-center gap-2">
-            {/* Admin Button */}
-            {admin.isAuthenticated ? (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => navigate({ page: 'admin' })}
-                className="hidden sm:flex items-center gap-2 border-gold text-gold hover:bg-gold hover:text-white"
-              >
-                <User className="h-4 w-4" />
-                <span className="text-xs">{admin.adminName}</span>
-              </Button>
-            ) : (
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => navigate({ page: 'admin-login' })}
-                className="hidden sm:flex items-center gap-1 text-muted-foreground hover:text-primary"
-              >
-                <User className="h-4 w-4" />
-              </Button>
-            )}
+            {/* Admin entry point removed for privacy - use /belenadmin */}
 
             {/* Mobile Menu */}
             <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="md:hidden">
+                <Button variant="ghost" size="icon" className="md:hidden" aria-label="Abrir menú">
                   <Menu className="h-5 w-5" />
                 </Button>
               </SheetTrigger>
@@ -118,7 +98,7 @@ export default function Header() {
                       { label: 'Inicio', page: 'home' as const, filter: undefined as string | undefined },
                       { label: 'Todos los Productos', page: 'catalog' as const, filter: undefined as string | undefined },
                       { label: 'Camas', page: 'catalog' as const, filter: 'camas' },
-                      { label: 'Colchones Apraiso', page: 'catalog' as const, filter: 'colchones' },
+                      { label: 'Colchones Paraíso', page: 'catalog' as const, filter: 'colchones' },
                     ].map((item) => {
                       const itemActive = item.page === 'home' ? isHome : isCatalogCat(item.filter)
                       return (
@@ -141,16 +121,7 @@ export default function Header() {
                         </button>
                       )
                     })}
-                    <div className="border-t border-border my-4" />
-                    <button
-                      onClick={() => {
-                        navigate({ page: admin.isAuthenticated ? 'admin' : 'admin-login' })
-                        setOpen(false)
-                      }}
-                      className="w-full text-left px-4 py-3 rounded-lg text-muted-foreground hover:bg-warm-gray transition-colors"
-                    >
-                      {admin.isAuthenticated ? 'Panel Admin' : 'Acceso Admin'}
-                    </button>
+                    {/* Admin access removed from mobile menu for privacy */}
                   </nav>
                 </div>
               </SheetContent>

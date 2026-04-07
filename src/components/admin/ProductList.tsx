@@ -26,7 +26,7 @@ export default function ProductList() {
   useEffect(() => {
     let cancelled = false
     const doFetch = async () => {
-      const res = await fetch('/api/products' + (search ? `?search=${search}` : ''))
+      const res = await fetch('/api/products?all=true' + (search ? `&search=${search}` : ''))
       if (!cancelled) {
         const data = await res.json()
         setProducts(data)
@@ -59,7 +59,7 @@ export default function ProductList() {
           images: [],
         }),
       })
-      const res2 = await fetch('/api/products' + (search ? `?search=${search}` : ''))
+      const res2 = await fetch('/api/products?all=true' + (search ? `&search=${search}` : ''))
       const data2 = await res2.json()
       setProducts(data2)
     } catch { /* ignore */ }
@@ -78,7 +78,7 @@ export default function ProductList() {
           images: [],
         }),
       })
-      const res2 = await fetch('/api/products' + (search ? `?search=${search}` : ''))
+      const res2 = await fetch('/api/products?all=true' + (search ? `&search=${search}` : ''))
       const data2 = await res2.json()
       setProducts(data2)
     } catch { /* ignore */ }
@@ -201,3 +201,4 @@ export default function ProductList() {
     </AdminLayout>
   )
 }
+

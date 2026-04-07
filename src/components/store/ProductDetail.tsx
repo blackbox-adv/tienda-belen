@@ -69,6 +69,32 @@ export default function ProductDetail() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 animate-fadeIn">
+      {/* JSON-LD Structured Data for SEO */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org/",
+            "@type": "Product",
+            "name": product.name,
+            "image": images.map(img => img.url),
+            "description": product.description,
+            "brand": {
+              "@type": "Brand",
+              "name": "Distribuidora Belén"
+            },
+            "offers": {
+              "@type": "Offer",
+              "url": `https://distribuidora-belen.com/product/${product.id}`,
+              "priceCurrency": "PEN",
+              "price": product.price,
+              "availability": "https://schema.org/InStock",
+              "itemCondition": "https://schema.org/NewCondition"
+            }
+          })
+        }}
+      />
+      
       {/* Breadcrumb */}
       <button
         onClick={goBack}
@@ -231,7 +257,9 @@ export default function ProductDetail() {
                 Ahorras S/ {(product.originalPrice! - product.price).toLocaleString('es-PE')}
               </p>
             )}
-            <p className="text-xs text-muted-foreground">Precio incluye IVA</p>
+            <p className="text-xs text-muted-foreground">
+              {product.includeTax ? 'Precio incluye IGV' : 'Precio no incluye IGV (+ IGV)'}
+            </p>
           </div>
 
           {/* Description */}
@@ -273,9 +301,9 @@ export default function ProductDetail() {
           {/* Features */}
           <div className="space-y-2">
             {[
-              'Envío gratuito',
+              ...(product.freeShipping ? ['Envío gratuito'] : []),
               'Garantía de calidad',
-              isBed ? 'Incluye colchón Apraiso' : 'Tecnología avanzada',
+              isBed ? 'Incluye colchón Paraíso' : 'Tecnología avanzada',
               'Pago a meses sin intereses',
             ].map((feature) => (
               <div key={feature} className="flex items-center gap-2">
@@ -345,7 +373,7 @@ export default function ProductDetail() {
                     )}
                   </div>
                   <div className="space-y-3">
-                    <Badge className="bg-gold text-white text-xs">Apraiso</Badge>
+                    <Badge className="bg-gold text-white text-xs">Paraíso</Badge>
                     <h4 className="text-xl font-bold">{mattress.name}</h4>
                     <p className="text-sm text-muted-foreground">{mattress.description}</p>
                     {mattress.dimensions && (
@@ -373,3 +401,4 @@ export default function ProductDetail() {
     </div>
   )
 }
+

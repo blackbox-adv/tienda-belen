@@ -34,7 +34,7 @@ export default function HomePage() {
 
   const features = [
     { icon: Shield, title: 'Garantía Total', desc: 'Todos nuestros productos cuentan con garantía de fábrica y respaldo de Distribuidora Belén.' },
-    { icon: Truck, title: 'Envío Gratuito', desc: 'Realizamos envíos a toda la república sin costo adicional en tu compra.' },
+    { icon: Truck, title: 'Envíos a Domicilio', desc: 'Realizamos envíos de forma segura. Consulta disponibilidad de envío gratuito en productos seleccionados.' },
     { icon: Star, title: 'Calidad Premium', desc: 'Seleccionamos cuidadosamente cada material para garantizar el mejor descanso.' },
     { icon: Award, title: 'Atención Personalizada', desc: 'Nuestro equipo te asesora para encontrar la cama y colchón perfectos.' },
   ]
@@ -164,7 +164,7 @@ export default function HomePage() {
                 <div className="relative h-48 sm:h-64 bg-gradient-to-br from-gold to-gold-light overflow-hidden">
                   <img
                     src="/uploads/colchon-king.jpg"
-                    alt="Colchones Apraiso"
+                    alt="Colchones Paraíso"
                     className="w-full h-full object-cover opacity-40 group-hover:opacity-50 group-hover:scale-105 transition-all duration-700"
                     onError={(e) => {
                       const target = e.target as HTMLImageElement
@@ -173,7 +173,7 @@ export default function HomePage() {
                   />
                   <div className="absolute inset-0 flex flex-col items-center justify-center p-6">
                     <Star className="h-10 w-10 text-white mb-3" />
-                    <h3 className="text-2xl font-bold text-white">Colchones Apraiso</h3>
+                    <h3 className="text-2xl font-bold text-white">Colchones Paraíso</h3>
                     <p className="text-white/80 text-sm mt-1">Calidad premium • Todas las tallas</p>
                   </div>
                 </div>
@@ -189,7 +189,7 @@ export default function HomePage() {
           <span className="text-gold text-xs font-semibold tracking-[0.2em] uppercase">Sobre nosotros</span>
           <h2 className="text-2xl sm:text-3xl font-bold text-foreground mt-1 mb-4">Distribuidora Belén</h2>
           <p className="text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-4">
-            Con más de una década de experiencia en el mercado de camas y colchones, en Distribuidora Belén nos dedicamos a ofrecer productos de la más alta calidad que transformen tu experiencia de descanso. Nuestras camas son diseñadas y fabricadas con los mejores materiales, y trabajamos exclusivamente con la reconocida marca Apraiso para ofrecer colchones que garantizan noches de sueño reparador.
+            Con más de una década de experiencia en el mercado de camas y colchones, en Distribuidora Belén nos dedicamos a ofrecer productos de la más alta calidad que transformen tu experiencia de descanso. Nuestras camas son diseñadas y fabricadas con los mejores materiales, y trabajamos exclusivamente con la reconocida marca Paraíso para ofrecer colchones que garantizan noches de sueño reparador.
           </p>
           <p className="text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-8">
             Nuestro compromiso es brindarte no solo un producto excepcional, sino también una experiencia de compra personalizada y un servicio postventa que te respalde en cada momento. Visítanos y descubre por qué cientos de familias confían en nosotros para su descanso.
@@ -215,3 +215,4 @@ export default function HomePage() {
     </div>
   )
 }
+

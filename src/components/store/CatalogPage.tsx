@@ -14,14 +14,14 @@ export default function CatalogPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-2xl sm:text-3xl font-bold text-white">
             {filters?.category === 'camas' ? 'Nuestras Camas' :
-             filters?.category === 'colchones' ? 'Colchones Apraiso' :
+             filters?.category === 'colchones' ? 'Colchones Paraíso' :
              'Todos los Productos'}
           </h1>
           <p className="text-white/60 mt-1 text-sm sm:text-base">
             {filters?.category === 'camas' 
-              ? 'Camas de diseño propio con colchón Apraiso incluido'
+              ? 'Camas de diseño propio con colchón Paraíso incluido'
               : filters?.category === 'colchones'
-              ? 'Colchones de la reconocida marca Apraiso'
+              ? 'Colchones de la reconocida marca Paraíso'
               : 'Explora nuestra colección completa de camas y colchones'}
           </p>
         </div>

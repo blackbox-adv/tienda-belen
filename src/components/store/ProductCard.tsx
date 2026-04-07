@@ -81,6 +81,11 @@ export default function ProductCard({ product, index = 0 }: ProductCardProps) {
                 + Colchón
               </Badge>
             )}
+            {product.freeShipping && (
+              <Badge className="bg-green-600 text-white text-[10px] px-2 py-0.5 font-semibold">
+                Envío Gratis
+              </Badge>
+            )}
           </div>
         </div>
 
@@ -88,7 +93,7 @@ export default function ProductCard({ product, index = 0 }: ProductCardProps) {
         <CardContent className="p-4">
           <p className="text-[11px] text-muted-foreground font-medium uppercase tracking-wider mb-1">
             {product.category?.name}
-            {product.category?.slug === 'camas' && ' • Incluye colchón Apraiso'}
+            {product.category?.slug === 'camas' && ' • Incluye colchón Paraíso'}
           </p>
 
           <h3 className="font-semibold text-foreground text-sm sm:text-base leading-tight mb-2 line-clamp-2 group-hover:text-primary transition-colors">

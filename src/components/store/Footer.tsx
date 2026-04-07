@@ -95,7 +95,7 @@ export default function Footer() {
                 <p className="text-xs text-white/60">Camas de diseño propio</p>
               </div>
               <div className="bg-white/10 rounded-lg p-3">
-                <p className="font-semibold text-sm">Apraiso</p>
+                <p className="font-semibold text-sm">Paraíso</p>
                 <p className="text-xs text-white/60">Colchones de alta calidad</p>
               </div>
             </div>

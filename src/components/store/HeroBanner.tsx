@@ -43,7 +43,7 @@ export default function HeroBanner() {
             </h1>
 
             <p className="text-base sm:text-lg text-white/70 mb-8 max-w-lg mx-auto lg:mx-0 leading-relaxed">
-              Descubre nuestra exclusiva colección de camas de diseño propio y colchones Apraiso. 
+              Descubre nuestra exclusiva colección de camas de diseño propio y colchones Paraíso. 
               Calidad artesanal para las noches más placenteras de tu vida.
             </p>
 
@@ -60,7 +60,7 @@ export default function HeroBanner() {
                 onClick={() => navigate({ page: 'catalog', filters: { category: 'camas' } })}
                 variant="outline"
                 size="lg"
-                className="border-white/30 text-white hover:bg-white/10 hover:text-white font-semibold text-base px-8 py-6 rounded-lg"
+                className="bg-white hover:bg-white/90 text-primary border-transparent font-semibold text-base px-8 py-6 rounded-lg shadow-sm"
               >
                 Camas + Colchón
               </Button>
@@ -122,7 +122,7 @@ export default function HeroBanner() {
                     <span className="text-gold font-bold text-sm">★</span>
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-foreground">Apraiso</p>
+                    <p className="text-sm font-semibold text-foreground">Paraíso</p>
                     <p className="text-xs text-muted-foreground">Colchones Premium</p>
                   </div>
                 </div>
@@ -141,3 +141,4 @@ export default function HeroBanner() {
     </section>
   )
 }
+

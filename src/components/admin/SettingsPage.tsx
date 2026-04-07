@@ -6,7 +6,8 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Switch } from '@/components/ui/switch'
-import { Save, Loader2, Phone, MessageCircle, Mail, MapPin, Clock, Globe } from 'lucide-react'
+import { Save, Loader2, Phone, MessageCircle, Mail, MapPin, Clock, Globe, Search } from 'lucide-react'
+import { Textarea } from '@/components/ui/textarea'
 import { toast } from 'sonner'
 import AdminLayout from './AdminLayout'
 
@@ -20,6 +21,9 @@ interface SiteSettings {
   currency_symbol: string
   currency_code: string
   show_whatsapp_float: string
+  seo_title: string
+  seo_description: string
+  seo_keywords: string
 }
 
 const defaultSettings: SiteSettings = {
@@ -32,6 +36,9 @@ const defaultSettings: SiteSettings = {
   currency_symbol: 'S/',
   currency_code: 'PEN',
   show_whatsapp_float: 'true',
+  seo_title: 'Distribuidora Belén | Camas y Colchones de Alta Calidad',
+  seo_description: 'Distribuidora Belén - Tu descanso, nuestra pasión. Camas propias y colchones Paraíso de la más alta calidad para un sueño reparador.',
+  seo_keywords: 'camas, colchones, Paraíso, Distribuidora Belén, muebles, descanso',
 }
 
 export default function SettingsPage() {
@@ -235,6 +242,92 @@ export default function SettingsPage() {
                   value={settings.currency_code}
                   onChange={(e) => setSettings(s => ({ ...s, currency_code: e.target.value }))}
                 />
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* SEO & Posicionamiento */}
+        <Card className="border-0 shadow-sm border-l-4 border-l-primary">
+          <CardHeader className="pb-4">
+            <CardTitle className="text-base flex items-center gap-2">
+              <Search className="h-5 w-5 text-primary" />
+              SEO & Posicionamiento
+            </CardTitle>
+            <CardDescription>Optimiza cómo aparece tu tienda en Google y otros buscadores</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            <div className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="seo_title">Meta Título (SEO Title)</Label>
+                <Input
+                  id="seo_title"
+                  placeholder="Distribuidora Belén | Camas y Colchones"
+                  value={settings.seo_title}
+                  onChange={(e) => setSettings(s => ({ ...s, seo_title: e.target.value }))}
+                  maxLength={70}
+                />
+                <div className="flex justify-between">
+                  <p className="text-[10px] text-muted-foreground italic">Recomendado: 50-60 caracteres</p>
+                  <p className={`text-[10px] ${settings.seo_title.length > 60 ? 'text-amber-500' : 'text-muted-foreground'}`}>
+                    {settings.seo_title.length}/70
+                  </p>
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="seo_description">Meta Descripción</Label>
+                <Textarea
+                  id="seo_description"
+                  placeholder="Breve descripción de tu negocio para buscadores..."
+                  value={settings.seo_description}
+                  onChange={(e) => setSettings(s => ({ ...s, seo_description: e.target.value }))}
+                  maxLength={160}
+                  className="resize-none h-24"
+                />
+                <div className="flex justify-between">
+                  <p className="text-[10px] text-muted-foreground italic">Recomendado: 120-155 caracteres</p>
+                  <p className={`text-[10px] ${settings.seo_description.length > 155 ? 'text-amber-500' : 'text-muted-foreground'}`}>
+                    {settings.seo_description.length}/160
+                  </p>
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="seo_keywords">Palabras Clave (Keywords)</Label>
+                <Input
+                  id="seo_keywords"
+                  placeholder="camas, colchones, muebles, lima"
+                  value={settings.seo_keywords}
+                  onChange={(e) => setSettings(s => ({ ...s, seo_keywords: e.target.value }))}
+                />
+                <p className="text-[10px] text-muted-foreground italic">Separa los términos con comas</p>
+              </div>
+            </div>
+
+            {/* Google Preview */}
+            <div className="pt-4 border-t">
+              <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3 block">
+                Vista Previa en Buscadores (SERP)
+              </Label>
+              <div className="bg-white p-4 rounded-lg border shadow-sm max-w-xl">
+                <div className="flex items-center gap-2 mb-1">
+                  <div className="w-7 h-7 rounded-full bg-gray-100 flex items-center justify-center text-[10px] font-bold text-gray-500 border overflow-hidden">
+                    {settings.email ? settings.email[0].toUpperCase() : 'B'}
+                  </div>
+                  <div className="flex flex-col">
+                    <span className="text-[12px] text-[#202124] leading-tight font-medium">Distribuidora Belén</span>
+                    <span className="text-[10px] text-[#4d5156] leading-tight truncate max-w-[200px]">
+                      https://distribuidora-belen.com
+                    </span>
+                  </div>
+                </div>
+                <h3 className="text-[#1a0dab] text-xl font-medium hover:underline cursor-pointer mb-1 line-clamp-1">
+                  {settings.seo_title || 'Distribuidora Belén - Tu descanso, nuestra pasión'}
+                </h3>
+                <p className="text-[#4d5156] text-sm leading-relaxed line-clamp-2">
+                  {settings.seo_description || 'Camas propias y colchones Paraíso de la más alta calidad para un sueño reparador. Visítanos en Lima.'}
+                </p>
               </div>
             </div>
           </CardContent>

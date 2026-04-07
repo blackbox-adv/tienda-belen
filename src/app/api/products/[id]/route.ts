@@ -48,6 +48,8 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
         categoryId: body.categoryId,
         isActive: body.isActive !== undefined ? body.isActive : undefined,
         isFeatured: body.isFeatured !== undefined ? body.isFeatured : undefined,
+        includeTax: body.includeTax !== undefined ? body.includeTax : undefined,
+        freeShipping: body.freeShipping !== undefined ? body.freeShipping : undefined,
         dimensions: body.dimensions || null,
         material: body.material || null,
         mattressId: body.mattressId || null,
